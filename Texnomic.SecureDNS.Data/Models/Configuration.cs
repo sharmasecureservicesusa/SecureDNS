@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Text;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace Texnomic.SecureDNS.Data.Models
+namespace Texnomic.SecureDNS.Data.Models;
+
+public class Configuration
 {
-    public class Configuration
-    {
-        [Key]
-        public string Key { get; set; }
+    [Key]
+    public string Key { get; set; }
 
-        public string Value { get; set; }
-    }
+    public string Value { get; set; }
 }

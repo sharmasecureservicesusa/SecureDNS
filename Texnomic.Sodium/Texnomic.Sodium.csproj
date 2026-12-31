@@ -1,30 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <Version>0.3.1-alpha</Version>
-    <Authors>Texnomic</Authors>
-    <Company>Texnomic Ltd</Company>
-    <Description>Texnomic Sodium Library.</Description>
-    <Copyright>Copyright © 2020</Copyright>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/Texnomic/SecureDNS</PackageProjectUrl>
-    <PackageIcon>Logo.png</PackageIcon>
-    <RepositoryUrl>https://github.com/Texnomic/SecureDNS</RepositoryUrl>
-    <RepositoryType>Github</RepositoryType>
-    <PackageTags>dns sdns https udp tcp dnscrypt dou dot doh libsodium sodium</PackageTags>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="libsodium" Version="1.0.18" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\docs\Logo.png">
-      <Pack>True</Pack>
-      <PackagePath>
-      </PackagePath>
-    </None>
-  </ItemGroup>
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="if $(ConfigurationName) == Release (..\Tools\signtool.exe sign /sha1 &quot;33261449de13599f046617dd18994bab0e4346a8&quot; /tr http://time.certum.pl /fd sha256 /v $(TargetPath))" />
-  </Target>
+<PropertyGroup>
+<PackageIcon>Logo.png</PackageIcon>
+</PropertyGroup>
+
+<ItemGroup>
+<PackageReference Include="libsodium" />
+</ItemGroup>
+
+<ItemGroup>
+<None Include="..\docs\Logo.png">
+<Pack>True</Pack>
+<PackagePath></PackagePath>
+</None>
+</ItemGroup>
 </Project>
+

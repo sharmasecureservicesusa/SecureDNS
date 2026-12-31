@@ -1,32 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <Version>0.3.1-alpha</Version>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Authors>Texnomic</Authors>
-    <Company>Texnomic Ltd</Company>
-    <Description>Texnomic ENS BaseRegistrar Library.</Description>
-    <PackageProjectUrl>https://github.com/Texnomic/SecureDNS</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/Texnomic/SecureDNS</RepositoryUrl>
-    <PackageIcon>Logo.png</PackageIcon>
-    <RepositoryType>Github</RepositoryType>
-    <PackageTags>dns sdns https udp tcp dnscrypt dou dot doh ens</PackageTags>
-    <Copyright>Copyright © 2020</Copyright>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="Nethereum.Contracts" Version="3.8.0" />
-    <PackageReference Include="Nethereum.RPC" Version="3.8.0" />
-    <PackageReference Include="Nethereum.Web3" Version="3.8.0" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\docs\Logo.png">
-      <Pack>True</Pack>
-      <PackagePath>
-      </PackagePath>
-    </None>
-  </ItemGroup>
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="if $(ConfigurationName) == Release (..\Tools\signtool.exe sign /sha1 &quot;33261449de13599f046617dd18994bab0e4346a8&quot; /tr http://time.certum.pl /fd sha256 /v $(TargetPath))" />
-  </Target>
+	<PropertyGroup>
+		<PackageIcon>Logo.png</PackageIcon>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Nethereum.Contracts" />
+		<PackageReference Include="Nethereum.RPC" />
+		<PackageReference Include="Nethereum.Web3" />
+		<PackageReference Include="Newtonsoft.Json" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\docs\Logo.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
 </Project>
+

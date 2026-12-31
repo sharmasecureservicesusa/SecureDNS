@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureDNS — Open-Source Secure DNS Server</title>
+    <meta name="description" content="SecureDNS is a secure, modern, cross-platform DNS server built with .NET. Supports DNS-over-HTTPS, DNS-over-TLS, DNSCrypt, and more.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="icon" href="https://raw.githubusercontent.com/Texnomic/SecureDNS/master/docs/Icon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav__container">
+            <a href="#" class="nav__logo">
+                <svg class="nav__logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span class="nav__logo-text">Secure<span class="nav__logo-accent">DNS</span></span>
+            </a>
+            <div class="nav__links">
+                <a href="#protocols" class="nav__link">Protocols</a>
+                <a href="#features" class="nav__link">Features</a>
+                <a href="#integrations" class="nav__link">Integrations</a>
+                <a href="#platforms" class="nav__link">Platforms</a>
+                <a href="#video" class="nav__link">Video</a>
+                <a href="#architecture" class="nav__link">Architecture</a>
+                <a href="https://github.com/Texnomic/SecureDNS" class="nav__cta" target="_blank" rel="noopener">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+            <button class="nav__mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#protocols" class="mobile-menu__link">Protocols</a>
+        <a href="#features" class="mobile-menu__link">Features</a>
+        <a href="#integrations" class="mobile-menu__link">Integrations</a>
+        <a href="#platforms" class="mobile-menu__link">Platforms</a>
+        <a href="#video" class="mobile-menu__link">Video</a>
+        <a href="#architecture" class="mobile-menu__link">Architecture</a>
+        <a href="https://github.com/Texnomic/SecureDNS" class="mobile-menu__link" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero__banner">
+            <div class="hero__banner-glow" aria-hidden="true"></div>
+            <img src="https://raw.githubusercontent.com/Texnomic/SecureDNS/master/docs/Hero.png" alt="SecureDNS" class="hero__banner-img" loading="eager">
+        </div>
+        <div class="hero__container hero__container--stacked">
+            <div class="hero__content hero__content--centered">
+                <div class="hero__badge">
+                    <span class="hero__badge-dot"></span>
+                    Open-Source Project
+                </div>
+                <h1 class="hero__title">
+                    Secure<span class="hero__title-accent">DNS</span>
+                </h1>
+                <p class="hero__subtitle">
+                    A secure, modern, cross-platform &amp; cross-architecture DNS Server built with <strong>.NET 10.0</strong> — implementing all secure DNS protocols with clean architecture.
+                </p>
+                <div class="hero__actions">
+                    <a href="https://github.com/Texnomic/SecureDNS/releases" class="btn btn--primary" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                    <a href="https://github.com/Texnomic/SecureDNS" class="btn btn--ghost" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        View Source
+                    </a>
+                </div>
+                <div class="hero__stats">
+                    <div class="hero__stat">
+                        <img src="https://img.shields.io/github/stars/Texnomic/SecureDNS?style=flat&color=00d4ff&labelColor=0a0a1a&logo=github" alt="GitHub Stars">
+                    </div>
+                    <div class="hero__stat">
+                        <img src="https://img.shields.io/github/v/release/Texnomic/SecureDNS?include_prereleases&style=flat&color=00d4ff&labelColor=0a0a1a&logo=github" alt="Release">
+                    </div>
+                    <div class="hero__stat">
+                        <img src="https://img.shields.io/github/license/Texnomic/SecureDNS?style=flat&color=00d4ff&labelColor=0a0a1a" alt="License">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero__scroll">
+            <span>Scroll to explore</span>
+            <div class="hero__scroll-line"></div>
+        </div>
+    </header>
+
+    <!-- Protocols Section -->
+    <section class="section" id="protocols">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Protocols</span>
+                <h2 class="section__title">Every Secure DNS Protocol.<br><span class="text-gradient">One Server.</span></h2>
+                <p class="section__description">SecureDNS implements all secure DNS protocols — standardized or emerging — while maintaining backward compatibility with legacy DNS-over-UDP via reverse proxy.</p>
+            </div>
+            <div class="protocols-grid">
+                <div class="protocol-card protocol-card--active">
+                    <div class="protocol-card__status protocol-card__status--done">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">DNS over HTTPS</h3>
+                    <p class="protocol-card__desc">RFC 8484 — Encrypted DNS queries over HTTP/2</p>
+                </div>
+                <div class="protocol-card protocol-card--active">
+                    <div class="protocol-card__status protocol-card__status--done">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">DNS over TLS</h3>
+                    <p class="protocol-card__desc">RFC 7858 — Encrypted DNS using Transport Layer Security</p>
+                </div>
+                <div class="protocol-card protocol-card--active">
+                    <div class="protocol-card__status protocol-card__status--done">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">DNSCrypt v2.0</h3>
+                    <p class="protocol-card__desc">Authenticated encryption for DNS traffic</p>
+                </div>
+                <div class="protocol-card protocol-card--active">
+                    <div class="protocol-card__status protocol-card__status--done">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">DNS over Blockchain</h3>
+                    <p class="protocol-card__desc">Ethereum Name Service (ENS) integration</p>
+                </div>
+                <div class="protocol-card protocol-card--active">
+                    <div class="protocol-card__status protocol-card__status--done">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">DNS over UDP/TCP</h3>
+                    <p class="protocol-card__desc">RFC 1035 — Classic DNS with reverse proxy support</p>
+                </div>
+                <div class="protocol-card protocol-card--pending">
+                    <div class="protocol-card__status protocol-card__status--wip">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">DNS over Tor</h3>
+                    <p class="protocol-card__desc">All protocols tunneled through the Tor network</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section class="section section--dark" id="integrations">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Integrations</span>
+                <h2 class="section__title">Powerful <span class="text-gradient">Integrations</span></h2>
+                <p class="section__description">SecureDNS integrates with industry-leading services and standards for a complete DNS security solution.</p>
+            </div>
+            <div class="integrations-grid">
+                <div class="integration-card integration-card--done">
+                    <div class="integration-card__status">✔</div>
+                    <div class="integration-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                    </div>
+                    <h3 class="integration-card__title">Ethereum Name Service</h3>
+                    <p class="integration-card__desc">Decentralized domain resolution via ENS smart contracts on Ethereum blockchain.</p>
+                    <a href="https://ens.domains/" class="integration-card__link" target="_blank" rel="noopener">ens.domains &rarr;</a>
+                </div>
+                <div class="integration-card integration-card--done">
+                    <div class="integration-card__status">✔</div>
+                    <div class="integration-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+                    </div>
+                    <h3 class="integration-card__title">ENS DNS Resolver</h3>
+                    <p class="integration-card__desc">Smart contract-based DNS resolution bridging traditional DNS with blockchain.</p>
+                    <a href="https://github.com/ensdomains/resolvers" class="integration-card__link" target="_blank" rel="noopener">GitHub &rarr;</a>
+                </div>
+                <div class="integration-card integration-card--done">
+                    <div class="integration-card__status">✔</div>
+                    <div class="integration-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <h3 class="integration-card__title">FilterLists</h3>
+                    <p class="integration-card__desc">Comprehensive ad blocking, malware, and tracker filtering via curated filter lists.</p>
+                    <a href="https://github.com/collinbarrett/FilterLists" class="integration-card__link" target="_blank" rel="noopener">GitHub &rarr;</a>
+                </div>
+                <div class="integration-card integration-card--done">
+                    <div class="integration-card__status">✔</div>
+                    <div class="integration-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 000 20"/><circle cx="12" cy="12" r="4"/></svg>
+                    </div>
+                    <h3 class="integration-card__title">Tor Project</h3>
+                    <p class="integration-card__desc">Anonymous DNS resolution tunneled through the Tor onion network.</p>
+                    <a href="https://www.torproject.org/" class="integration-card__link" target="_blank" rel="noopener">torproject.org &rarr;</a>
+                </div>
+                <div class="integration-card integration-card--done">
+                    <div class="integration-card__status">✔</div>
+                    <div class="integration-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                    </div>
+                    <h3 class="integration-card__title">Standard DNS Resolvers</h3>
+                    <p class="integration-card__desc">Full compatibility with all standard-compliant upstream DNS resolvers.</p>
+                </div>
+                <div class="integration-card integration-card--pending">
+                    <div class="integration-card__status">⏳</div>
+                    <div class="integration-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 class="integration-card__title">IANA &amp; ICANN</h3>
+                    <p class="integration-card__desc">Integration with IANA Root Files and ICANN Zone Data Service for authoritative resolution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Features</span>
+                <h2 class="section__title">Built for <span class="text-gradient">Security</span>.<br>Designed for Developers.</h2>
+                <p class="section__description">Clean architecture, modular design, and extensible middleware pipeline make SecureDNS the ideal DNS server for security-conscious deployments.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">End-to-End Encryption</h3>
+                    <p class="feature-card__desc">Every DNS query encrypted. Supports TLS 1.3, HTTPS/2, and DNSCrypt for maximum privacy and security against eavesdropping.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">FilterLists Integration</h3>
+                    <p class="feature-card__desc">Built-in ad blocking, malware protection, and tracker filtering through comprehensive filter list integration.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">Middleware Pipeline</h3>
+                    <p class="feature-card__desc">Extensible middleware architecture for request/response processing — black-holing, sink-holing, threat hunting, and custom filters.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">Blockchain DNS</h3>
+                    <p class="feature-card__desc">Native Ethereum Name Service integration for decentralized domain resolution — censorship-resistant by design.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">Clean Architecture</h3>
+                    <p class="feature-card__desc">Built with modern Clean-Architecture patterns — fully modular, testable, and maintainable codebase.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">Reverse Proxy</h3>
+                    <p class="feature-card__desc">Backward compatible with legacy DNS clients via built-in reverse proxy — no client-side changes required.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video & Launch Section -->
+    <section class="section" id="video">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Watch</span>
+                <h2 class="section__title">See SecureDNS <span class="text-gradient">In Action</span></h2>
+                <p class="section__description">Watch the project overview and the original Cairo Security Camp launch talk.</p>
+            </div>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-card__embed">
+                        <iframe src="https://www.youtube.com/embed/24QwvJ1VTmQ" title="SecureDNS Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="video-card__info">
+                        <h3 class="video-card__title">SecureDNS — Project Overview</h3>
+                        <p class="video-card__desc">A comprehensive walkthrough of the SecureDNS project, its architecture, supported protocols, and security features.</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-card__embed">
+                        <iframe src="https://www.youtube.com/embed/1Gxk40dmbFM" title="Cairo Security Camp Talk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="video-card__info">
+                        <h3 class="video-card__title">Cairo Security Camp — Launch Talk</h3>
+                        <p class="video-card__desc">The project officially launched at <a href="https://cairosecuritycamp.com/sessions/rebuilding-the-domain-name-system/" target="_blank" rel="noopener">Cairo Security Camp</a> on September 22, 2019. This talk covers the DNS protocol since 1986, its inherent security flaws, and how SecureDNS rebuilds it from the ground up.</p>
+                        <a href="https://raw.githubusercontent.com/Texnomic/SecureDNS/master/docs/Rebuilding.DNS.pptx" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Download Presentation
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms Section -->
+    <section class="section section--dark" id="platforms">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Platforms</span>
+                <h2 class="section__title">Run <span class="text-gradient">Everywhere</span>.</h2>
+                <p class="section__description">True cross-platform and cross-architecture support. Deploy SecureDNS wherever you need it.</p>
+            </div>
+            <div class="platforms-showcase">
+                <div class="platforms-row">
+                    <div class="platform-item">
+                        <div class="platform-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                        </div>
+                        <span class="platform-item__name">Windows</span>
+                        <span class="platform-item__detail">7, 8.1, 10, 11, Server 2012 R2+</span>
+                    </div>
+                    <div class="platform-item">
+                        <div class="platform-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                        </div>
+                        <span class="platform-item__name">macOS</span>
+                        <span class="platform-item__detail">10.13 High Sierra+</span>
+                    </div>
+                    <div class="platform-item">
+                        <div class="platform-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.504 0c-.155 0-.311.015-.465.035l-.005.004a12.44 12.44 0 00-.57.098c-.37.08-.736.2-1.095.36a8.137 8.137 0 00-1.03.575 5.898 5.898 0 00-.85.67l-.078.075a6.137 6.137 0 00-.712.81 5.444 5.444 0 00-.496.78c-.16.303-.29.63-.395.978-.105.35-.179.72-.23 1.105-.05.38-.075.78-.075 1.19v1.06c0 1.04.12 1.995.34 2.87.22.88.54 1.68.97 2.4.43.72.95 1.35 1.555 1.89.6.54 1.285.97 2.045 1.29a6.7 6.7 0 002.505.48 6.7 6.7 0 002.505-.48c.76-.32 1.445-.75 2.045-1.29.605-.54 1.125-1.17 1.555-1.89.43-.72.75-1.52.97-2.4.22-.875.34-1.83.34-2.87v-1.06c0-.41-.025-.81-.075-1.19-.05-.385-.125-.755-.23-1.105a4.817 4.817 0 00-.395-.978 5.444 5.444 0 00-.496-.78 6.137 6.137 0 00-.712-.81l-.078-.075a5.898 5.898 0 00-.85-.67 8.137 8.137 0 00-1.03-.575 5.96 5.96 0 00-1.095-.36 12.44 12.44 0 00-.57-.098l-.005-.004A3.766 3.766 0 0012.504 0zm-.668 2.466c.077-.012.155-.02.233-.025h.862c.078.005.156.013.233.025.476.072.927.216 1.354.427.427.21.82.488 1.175.828.355.34.67.74.94 1.193.27.453.48.96.635 1.515.155.555.25 1.155.29 1.795.04.64.025 1.32-.04 2.04-.065.72-.19 1.46-.37 2.22a15.96 15.96 0 01-.625 2.115 12.186 12.186 0 01-.86 1.88c-.33.575-.7 1.09-1.105 1.545a5.69 5.69 0 01-1.28 1.095c-.47.29-.985.495-1.535.615a5.126 5.126 0 01-1.668 0c-.55-.12-1.065-.325-1.535-.615a5.69 5.69 0 01-1.28-1.095 8.878 8.878 0 01-1.105-1.545 12.186 12.186 0 01-.86-1.88 15.96 15.96 0 01-.625-2.115c-.18-.76-.305-1.5-.37-2.22-.065-.72-.08-1.4-.04-2.04.04-.64.135-1.24.29-1.795.155-.555.365-1.062.635-1.515.27-.453.585-.853.94-1.193.355-.34.748-.618 1.175-.828.427-.211.878-.355 1.354-.427z"/></svg>
+                        </div>
+                        <span class="platform-item__name">Linux</span>
+                        <span class="platform-item__detail">Alpine, Debian, Ubuntu, Fedora, RHEL, SUSE</span>
+                    </div>
+                </div>
+                <div class="platforms-arch">
+                    <h3 class="platforms-arch__title">Architectures</h3>
+                    <div class="platforms-arch__grid">
+                        <div class="arch-chip">
+                            <span class="arch-chip__icon">⚡</span>
+                            x64
+                        </div>
+                        <div class="arch-chip">
+                            <span class="arch-chip__icon">⚡</span>
+                            x86
+                        </div>
+                        <div class="arch-chip">
+                            <span class="arch-chip__icon">⚡</span>
+                            ARM32
+                        </div>
+                        <div class="arch-chip">
+                            <span class="arch-chip__icon">⚡</span>
+                            ARM64
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="section" id="architecture">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Architecture</span>
+                <h2 class="section__title">Modern <span class="text-gradient">Clean Architecture</span></h2>
+                <p class="section__description">Modular, extensible, and maintainable — built with industry-standard design patterns and powered by the .NET ecosystem.</p>
+            </div>
+            <div class="arch-diagram">
+                <div class="arch-layer arch-layer--1">
+                    <div class="arch-layer__label">Presentation</div>
+                    <div class="arch-layer__items">
+                        <span class="arch-tag">Blazor UI</span>
+                        <span class="arch-tag">Terminal UI</span>
+                        <span class="arch-tag">Electron.NET</span>
+                    </div>
+                </div>
+                <div class="arch-connector">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                </div>
+                <div class="arch-layer arch-layer--2">
+                    <div class="arch-layer__label">Application</div>
+                    <div class="arch-layer__items">
+                        <span class="arch-tag">Middleware Pipeline</span>
+                        <span class="arch-tag">Automation</span>
+                        <span class="arch-tag">Extensions</span>
+                    </div>
+                </div>
+                <div class="arch-connector">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                </div>
+                <div class="arch-layer arch-layer--3">
+                    <div class="arch-layer__label">Core</div>
+                    <div class="arch-layer__items">
+                        <span class="arch-tag">DNS Serialization</span>
+                        <span class="arch-tag">Protocol Handlers</span>
+                        <span class="arch-tag">Abstractions</span>
+                    </div>
+                </div>
+                <div class="arch-connector">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                </div>
+                <div class="arch-layer arch-layer--4">
+                    <div class="arch-layer__label">Infrastructure</div>
+                    <div class="arch-layer__items">
+                        <span class="arch-tag">DNS Servers</span>
+                        <span class="arch-tag">ENS / Blockchain</span>
+                        <span class="arch-tag">Socks5 Proxy</span>
+                        <span class="arch-tag">FilterLists</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NuGet Packages Section -->
+    <section class="section" id="packages">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Packages</span>
+                <h2 class="section__title">NuGet <span class="text-gradient">Packages</span></h2>
+                <p class="section__description">Use SecureDNS components individually in your own projects via NuGet.</p>
+            </div>
+            <div class="packages-grid">
+                <a class="package-card" href="https://www.nuget.org/packages/Texnomic.SecureDNS.Core" target="_blank" rel="noopener">
+                    <div class="package-card__name">Texnomic.SecureDNS.Core</div>
+                    <img src="https://img.shields.io/nuget/vpre/Texnomic.SecureDNS.Core?style=flat&color=00d4ff&labelColor=0a0a1a&logo=nuget" alt="NuGet" loading="lazy">
+                </a>
+                <a class="package-card" href="https://www.nuget.org/packages/Texnomic.SecureDNS.Protocols" target="_blank" rel="noopener">
+                    <div class="package-card__name">Texnomic.SecureDNS.Protocols</div>
+                    <img src="https://img.shields.io/nuget/vpre/Texnomic.SecureDNS.Protocols?style=flat&color=00d4ff&labelColor=0a0a1a&logo=nuget" alt="NuGet" loading="lazy">
+                </a>
+                <a class="package-card" href="https://www.nuget.org/packages/Texnomic.SecureDNS.Serialization" target="_blank" rel="noopener">
+                    <div class="package-card__name">Texnomic.SecureDNS.Serialization</div>
+                    <img src="https://img.shields.io/nuget/vpre/Texnomic.SecureDNS.Serialization?style=flat&color=00d4ff&labelColor=0a0a1a&logo=nuget" alt="NuGet" loading="lazy">
+                </a>
+                <a class="package-card" href="https://www.nuget.org/packages/Texnomic.SecureDNS.Servers" target="_blank" rel="noopener">
+                    <div class="package-card__name">Texnomic.SecureDNS.Servers</div>
+                    <img src="https://img.shields.io/nuget/vpre/Texnomic.SecureDNS.Servers?style=flat&color=00d4ff&labelColor=0a0a1a&logo=nuget" alt="NuGet" loading="lazy">
+                </a>
+                <a class="package-card" href="https://www.nuget.org/packages/Texnomic.SecureDNS.Middlewares" target="_blank" rel="noopener">
+                    <div class="package-card__name">Texnomic.SecureDNS.Middlewares</div>
+                    <img src="https://img.shields.io/nuget/vpre/Texnomic.SecureDNS.Middlewares?style=flat&color=00d4ff&labelColor=0a0a1a&logo=nuget" alt="NuGet" loading="lazy">
+                </a>
+                <a class="package-card" href="https://www.nuget.org/packages/Texnomic.Sodium" target="_blank" rel="noopener">
+                    <div class="package-card__name">Texnomic.Sodium</div>
+                    <img src="https://img.shields.io/nuget/vpre/Texnomic.Sodium?style=flat&color=00d4ff&labelColor=0a0a1a&logo=nuget" alt="NuGet" loading="lazy">
+                </a>
+                <a class="package-card" href="https://www.nuget.org/packages/Texnomic.FilterLists" target="_blank" rel="noopener">
+                    <div class="package-card__name">Texnomic.FilterLists</div>
+                    <img src="https://img.shields.io/nuget/vpre/Texnomic.FilterLists?style=flat&color=00d4ff&labelColor=0a0a1a&logo=nuget" alt="NuGet" loading="lazy">
+                </a>
+                <a class="package-card" href="https://www.nuget.org/packages/Texnomic.ENS.BaseRegistrar" target="_blank" rel="noopener">
+                    <div class="package-card__name">Texnomic.ENS.BaseRegistrar</div>
+                    <img src="https://img.shields.io/nuget/vpre/Texnomic.ENS.BaseRegistrar?style=flat&color=00d4ff&labelColor=0a0a1a&logo=nuget" alt="NuGet" loading="lazy">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section section--cta">
+        <div class="section__container">
+            <div class="cta">
+                <div class="cta__glow" aria-hidden="true"></div>
+                <h2 class="cta__title">Ready to Secure Your DNS?</h2>
+                <p class="cta__desc">Get started with SecureDNS in minutes. Download the latest release or explore the source code.</p>
+                <div class="cta__actions">
+                    <a href="https://github.com/Texnomic/SecureDNS/releases" class="btn btn--primary btn--lg" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download Latest Release
+                    </a>
+                    <a href="https://github.com/Texnomic/SecureDNS/wiki" class="btn btn--ghost btn--lg" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+                        Read Documentation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <div class="footer__logo">
+                        <svg class="footer__logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span class="footer__logo-text">Secure<span class="footer__logo-accent">DNS</span></span>
+                    </div>
+                    <p class="footer__tagline">Building a Secure, Modern, Cross-Platform DNS Server.</p>
+                </div>
+                <div class="footer__links">
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Project</h4>
+                        <a href="https://github.com/Texnomic/SecureDNS" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/Texnomic/SecureDNS/releases" target="_blank" rel="noopener">Releases</a>
+                        <a href="https://github.com/Texnomic/SecureDNS/wiki" target="_blank" rel="noopener">Wiki</a>
+                        <a href="https://www.nuget.org/profiles/Texnomic" target="_blank" rel="noopener">NuGet</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Community</h4>
+                        <a href="https://twitter.com/texnomic" target="_blank" rel="noopener">Twitter</a>
+                        <a href="https://www.youtube.com/watch?v=24QwvJ1VTmQ" target="_blank" rel="noopener">YouTube</a>
+                        <a href="https://join.slack.com/t/texnomicsecuredns/shared_invite/zt-h110u1u8-5VwSZsQSHL13s62xAZjI2Q" target="_blank" rel="noopener">Slack</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Support</h4>
+                        <a href="https://www.paypal.me/texnomic" target="_blank" rel="noopener">Donate</a>
+                        <a href="https://github.com/Texnomic/SecureDNS/issues" target="_blank" rel="noopener">Issues</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2019 &ndash; 2026 Texnomic. All rights reserved.</p>
+                <div class="footer__sponsors">
+                    <span>Supported by</span>
+                    <img src="https://raw.githubusercontent.com/Texnomic/SecureDNS/master/docs/JetBrains.png" alt="JetBrains" height="28" loading="lazy">
+                    <img src="https://raw.githubusercontent.com/Texnomic/SecureDNS/master/docs/Syncfusion.png" alt="Syncfusion" height="28" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
